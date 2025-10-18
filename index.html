@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ConstructPro Dashboard</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <i class="fas fa-hard-hat"></i>
+                    <span>ConstructPro</span>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li class="nav-item active">
+                    <a href="#dashboard" class="nav-link" data-section="dashboard">
+                        <i class="fas fa-tachometer-alt"></i>
+                        <span>Dashboard</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#projects" class="nav-link" data-section="projects">
+                        <i class="fas fa-building"></i>
+                        <span>Projects</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#equipment" class="nav-link" data-section="equipment">
+                        <i class="fas fa-tools"></i>
+                        <span>Equipment</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#workforce" class="nav-link" data-section="workforce">
+                        <i class="fas fa-users"></i>
+                        <span>Workforce</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#finances" class="nav-link" data-section="finances">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Finances</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#safety" class="nav-link" data-section="safety">
+                        <i class="fas fa-shield-alt"></i>
+                        <span>Safety</span>
+                    </a>
+                </li>
+                <li class="nav-item">
+                    <a href="#reports" class="nav-link" data-section="reports">
+                        <i class="fas fa-file-alt"></i>
+                        <span>Reports</span>
+                    </a>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Header -->
+            <header class="header">
+                <div class="header-left">
+                    <button class="sidebar-toggle">
+                        <i class="fas fa-bars"></i>
+                    </button>
+                    <h1 class="page-title">Dashboard Overview</h1>
+                </div>
+                <div class="header-right">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search projects, equipment...">
+                    </div>
+                    <div class="notifications">
+                        <i class="fas fa-bell"></i>
+                        <span class="notification-badge">3</span>
+                    </div>
+                    <div class="user-profile">
+                        <img src="https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?w=40&h=40&fit=crop&crop=face" alt="User">
+                        <span>John Smith</span>
+                        <i class="fas fa-chevron-down"></i>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Dashboard Content -->
+            <div class="content-area">
+                <!-- Dashboard Section -->
+                <section id="dashboard-section" class="section active">
+                    <!-- KPI Cards -->
+                    <div class="kpi-grid">
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-building"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <h3>Active Projects</h3>
+                                <div class="kpi-value">12</div>
+                                <div class="kpi-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>+2 this month</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-dollar-sign"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <h3>Total Revenue</h3>
+                                <div class="kpi-value">$2.4M</div>
+                                <div class="kpi-change positive">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>+15% vs last quarter</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <h3>Active Workers</h3>
+                                <div class="kpi-value">84</div>
+                                <div class="kpi-change neutral">
+                                    <i class="fas fa-minus"></i>
+                                    <span>No change</span>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="kpi-card">
+                            <div class="kpi-icon">
+                                <i class="fas fa-exclamation-triangle"></i>
+                            </div>
+                            <div class="kpi-content">
+                                <h3>Safety Incidents</h3>
+                                <div class="kpi-value">2</div>
+                                <div class="kpi-change negative">
+                                    <i class="fas fa-arrow-up"></i>
+                                    <span>+1 this week</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts and Tables -->
+                    <div class="dashboard-grid">
+                        <div class="chart-card">
+                            <div class="card-header">
+                                <h3>Project Timeline</h3>
+                                <div class="card-actions">
+                                    <button class="btn-icon">
+                                        <i class="fas fa-ellipsis-v"></i>
+                                    </button>
+                                </div>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="projectChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="table-card">
+                            <div class="card-header">
+                                <h3>Recent Projects</h3>
+                                <a href="#projects" class="view-all">View All</a>
+                            </div>
+                            <div class="table-container">
+                                <table class="data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Project Name</th>
+                                            <th>Status</th>
+                                            <th>Progress</th>
+                                            <th>Budget</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>
+                                                <div class="project-info">
+                                                    <strong>Downtown Office Complex</strong>
+                                                    <small>Commercial Building</small>
+                                                </div>
+                                            </td>
+                                            <td><span class="status-badge in-progress">In Progress</span></td>
+                                            <td>
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 68%"></div>
+                                                </div>
+                                                <span class="progress-text">68%</span>
+                                            </td>
+                                            <td>$850K</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="project-info">
+                                                    <strong>Riverside Apartments</strong>
+                                                    <small>Residential Complex</small>
+                                                </div>
+                                            </td>
+                                            <td><span class="status-badge planning">Planning</span></td>
+                                            <td>
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 15%"></div>
+                                                </div>
+                                                <span class="progress-text">15%</span>
+                                            </td>
+                                            <td>$1.2M</td>
+                                        </tr>
+                                        <tr>
+                                            <td>
+                                                <div class="project-info">
+                                                    <strong>Highway Bridge Repair</strong>
+                                                    <small>Infrastructure</small>
+                                                </div>
+                                            </td>
+                                            <td><span class="status-badge completed">Completed</span></td>
+                                            <td>
+                                                <div class="progress-bar">
+                                                    <div class="progress-fill" style="width: 100%"></div>
+                                                </div>
+                                                <span class="progress-text">100%</span>
+                                            </td>
+                                            <td>$450K</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Equipment Status -->
+                    <div class="equipment-overview">
+                        <div class="card-header">
+                            <h3>Equipment Status</h3>
+                            <a href="#equipment" class="view-all">Manage Equipment</a>
+                        </div>
+                        <div class="equipment-grid">
+                            <div class="equipment-item">
+                                <div class="equipment-icon">
+                                    <i class="fas fa-truck"></i>
+                                </div>
+                                <div class="equipment-info">
+                                    <h4>Excavators</h4>
+                                    <div class="equipment-stats">
+                                        <span class="available">5 Available</span>
+                                        <span class="in-use">3 In Use</span>
+                                        <span class="maintenance">1 Maintenance</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="equipment-item">
+                                <div class="equipment-icon">
+                                    <i class="fas fa-truck-pickup"></i>
+                                </div>
+                                <div class="equipment-info">
+                                    <h4>Dump Trucks</h4>
+                                    <div class="equipment-stats">
+                                        <span class="available">8 Available</span>
+                                        <span class="in-use">6 In Use</span>
+                                        <span class="maintenance">0 Maintenance</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="equipment-item">
+                                <div class="equipment-icon">
+                                    <i class="fas fa-hammer"></i>
+                                </div>
+                                <div class="equipment-info">
+                                    <h4>Power Tools</h4>
+                                    <div class="equipment-stats">
+                                        <span class="available">24 Available</span>
+                                        <span class="in-use">18 In Use</span>
+                                        <span class="maintenance">2 Maintenance</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Projects Section -->
+                <section id="projects-section" class="section">
+                    <div class="section-header">
+                        <h2>Project Management</h2>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            New Project
+                        </button>
+                    </div>
+                    <div class="projects-content">
+                        <div class="filters">
+                            <select class="filter-select">
+                                <option>All Projects</option>
+                                <option>In Progress</option>
+                                <option>Planning</option>
+                                <option>Completed</option>
+                            </select>
+                            <select class="filter-select">
+                                <option>All Types</option>
+                                <option>Commercial</option>
+                                <option>Residential</option>
+                                <option>Infrastructure</option>
+                            </select>
+                        </div>
+                        <div class="projects-grid">
+                            <div class="project-card">
+                                <div class="project-header">
+                                    <h3>Downtown Office Complex</h3>
+                                    <span class="status-badge in-progress">In Progress</span>
+                                </div>
+                                <div class="project-details">
+                                    <p><i class="fas fa-map-marker-alt"></i> 123 Main St, Downtown</p>
+                                    <p><i class="fas fa-calendar"></i> Started: Jan 15, 2024</p>
+                                    <p><i class="fas fa-calendar-check"></i> Expected: Aug 30, 2024</p>
+                                </div>
+                                <div class="project-progress">
+                                    <div class="progress-info">
+                                        <span>Progress: 68%</span>
+                                        <span>Budget: $850K</span>
+                                    </div>
+                                    <div class="progress-bar">
+                                        <div class="progress-fill" style="width: 68%"></div>
+                                    </div>
+                                </div>
+                                <div class="project-actions">
+                                    <button class="btn btn-outline">View Details</button>
+                                    <button class="btn btn-primary">Update</button>
+                                </div>
+                            </div>
+                            <!-- More project cards would be added here -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Equipment Section -->
+                <section id="equipment-section" class="section">
+                    <div class="section-header">
+                        <h2>Equipment Management</h2>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Add Equipment
+                        </button>
+                    </div>
+                    <div class="equipment-content">
+                        <div class="equipment-summary">
+                            <div class="summary-card">
+                                <h4>Total Equipment</h4>
+                                <div class="summary-value">47</div>
+                            </div>
+                            <div class="summary-card">
+                                <h4>Available</h4>
+                                <div class="summary-value">37</div>
+                            </div>
+                            <div class="summary-card">
+                                <h4>In Use</h4>
+                                <div class="summary-value">27</div>
+                            </div>
+                            <div class="summary-card">
+                                <h4>Maintenance</h4>
+                                <div class="summary-value">3</div>
+                            </div>
+                        </div>
+                        <div class="equipment-table">
+                            <table class="data-table">
+                                <thead>
+                                    <tr>
+                                        <th>Equipment ID</th>
+                                        <th>Name</th>
+                                        <th>Type</th>
+                                        <th>Status</th>
+                                        <th>Location</th>
+                                        <th>Last Service</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>EX-001</td>
+                                        <td>Caterpillar 320D</td>
+                                        <td>Excavator</td>
+                                        <td><span class="status-badge available">Available</span></td>
+                                        <td>Yard A</td>
+                                        <td>2024-09-15</td>
+                                        <td>
+                                            <button class="btn-icon"><i class="fas fa-edit"></i></button>
+                                            <button class="btn-icon"><i class="fas fa-wrench"></i></button>
+                                        </td>
+                                    </tr>
+                                    <!-- More equipment rows would be added here -->
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Other sections would be implemented similarly -->
+                <section id="workforce-section" class="section">
+                    <div class="section-header">
+                        <h2>Workforce Management</h2>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-user-plus"></i>
+                            Add Employee
+                        </button>
+                    </div>
+                    <div class="workforce-content">
+                        <p>Workforce management features coming soon...</p>
+                    </div>
+                </section>
+
+                <section id="finances-section" class="section">
+                    <div class="section-header">
+                        <h2>Financial Overview</h2>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            New Transaction
+                        </button>
+                    </div>
+                    <div class="finances-content">
+                        <p>Financial management features coming soon...</p>
+                    </div>
+                </section>
+
+                <section id="safety-section" class="section">
+                    <div class="section-header">
+                        <h2>Safety Management</h2>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-plus"></i>
+                            Report Incident
+                        </button>
+                    </div>
+                    <div class="safety-content">
+                        <p>Safety management features coming soon...</p>
+                    </div>
+                </section>
+
+                <section id="reports-section" class="section">
+                    <div class="section-header">
+                        <h2>Reports & Analytics</h2>
+                        <button class="btn btn-primary">
+                            <i class="fas fa-download"></i>
+                            Generate Report
+                        </button>
+                    </div>
+                    <div class="reports-content">
+                        <p>Reports and analytics features coming soon...</p>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
