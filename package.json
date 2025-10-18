@@ -1,0 +1,17 @@
+{
+  "name": "construction-company-dashboard",
+  "version": "1.0.0",
+  "description": "A comprehensive dashboard for construction company management",
+  "main": "index.html",
+  "scripts": {
+    "dev": "live-server --port=3000",
+    "build": "echo 'Build process - static files ready'",
+    "start": "live-server --port=3000"
+  },
+  "keywords": ["construction", "dashboard", "management", "projects"],
+  "author": "Construction Dashboard",
+  "license": "MIT",
+  "devDependencies": {
+    "live-server": "^1.2.2"
+  }
+}
